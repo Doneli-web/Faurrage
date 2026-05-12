@@ -55,3 +55,13 @@ CREATE TABLE status_demande(
     FOREIGN KEY (demande_id) REFERENCES demande(id),
     FOREIGN KEY (status_id) REFERENCES status(id)
 );
+
+CREATE TABLE devis(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    demande_id INT,
+    description VARCHAR(120),
+    quantite DECIMAL(10, 2),
+    unite VARCHAR(50),
+    prix_unitaire DECIMAL(10, 2),
+    montant DECIMAL(10, 2)
+);

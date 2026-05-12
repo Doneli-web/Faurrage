@@ -1,6 +1,7 @@
 package com.faurrage.model;
 
 import jakarta.persistence.*;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
 
@@ -30,6 +31,9 @@ public class Demande {
             inverseJoinColumns = @JoinColumn(name = "status_id")
     )
     private List<Status> statuses;
+
+    @OneToMany(mappedBy = "devis")
+    private List<Devis> devis;
 
     public Demande() {}
 
@@ -84,5 +88,13 @@ public class Demande {
 
     public void setCommune(Commune commune) {
         this.commune = commune;
+    }
+
+    public List<Devis> getDevis() {
+        return devis;
+    }
+
+    public void setDevis(List<Devis> devis) {
+        this.devis = devis;
     }
 }

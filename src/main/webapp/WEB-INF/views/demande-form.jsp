@@ -120,6 +120,8 @@
 
         </select>
 
+        <input type="datetime" name="status.date" id="" required>
+
         <button type="submit">
             Enregistrer
         </button>
