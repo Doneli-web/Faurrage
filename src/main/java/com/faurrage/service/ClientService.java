@@ -6,12 +6,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ClentService {
+public class ClientService {
 
     @Autowired
     private ClientRepository repository;
 
     public void save(Client c){
         repository.save(c);
+    }
+
+    public Client getById(int id){
+        return repository.findById(id);
     }
 }

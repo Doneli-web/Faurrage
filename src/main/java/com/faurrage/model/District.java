@@ -12,7 +12,7 @@ public class District {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private String labelle;
+    private String libelle;
 
     @ManyToOne
     @JoinColumn(name = "region_id")
@@ -29,12 +29,12 @@ public class District {
         this.id = id;
     }
 
-    public String getLabelle() {
-        return labelle;
+    public String getLibelle() {
+        return libelle;
     }
 
-    public void setLabelle(String labelle) {
-        this.labelle = labelle;
+    public void setLibelle(String libelle) {
+        this.libelle = libelle;
     }
 
     public Region getRegion() {

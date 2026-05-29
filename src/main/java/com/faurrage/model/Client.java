@@ -1,6 +1,7 @@
 package com.faurrage.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.List;
 
@@ -17,6 +18,7 @@ public class Client {
     private String adresse;
 
     @OneToMany(mappedBy = "client")
+    @JsonIgnore
     private List<Demande> demandes;
 
     public int getId() {

@@ -1,5 +1,6 @@
 package com.faurrage.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -13,13 +14,9 @@ public class Status {
 
     private String libelle;
 
-    @ManyToMany
-    @JoinTable(
-            name = "demande_status",
-            joinColumns = @JoinColumn(name = "status_id"),
-            inverseJoinColumns = @JoinColumn(name = "demande_id")
-    )
-    private List<Demande> demandes;
+    @OneToMany(mappedBy = "status")
+    @JsonIgnore
+    private List<DemandeStatus> demandeStatuses;
 
     public int getId() {
         return id;
@@ -37,11 +34,11 @@ public class Status {
         this.libelle = libelle;
     }
 
-    public List<Demande> getDemandes() {
-        return demandes;
+    public List<DemandeStatus> getDemandeStatuses() {
+        return demandeStatuses;
     }
 
-    public void setDemandes(List<Demande> demandes) {
-        this.demandes = demandes;
+    public void setDemandeStatuses(List<DemandeStatus> demandeStatuses) {
+        this.demandeStatuses = demandeStatuses;
     }
 }

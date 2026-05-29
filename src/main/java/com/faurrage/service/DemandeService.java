@@ -28,4 +28,8 @@ public class DemandeService {
     public void delete(int id) {
         repository.delete(id);
     }
+
+    public Demande getByReference(String reference){
+        return repository.findByReference(reference);
+    }
 }

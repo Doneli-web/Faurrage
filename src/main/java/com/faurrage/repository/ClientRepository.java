@@ -18,4 +18,8 @@ public class ClientRepository {
             em.merge(c);
         }
     }
+
+    public Client findById(int id){
+        return em.find(Client.class, id);
+    }
 }

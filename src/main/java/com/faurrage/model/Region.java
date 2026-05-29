@@ -12,7 +12,7 @@ public class Region {
     @GeneratedValue
     private int id;
 
-    private String labelle;
+    private String libelle;
 
     @OneToMany(mappedBy = "region")
     private List<District> districts;
@@ -25,12 +25,12 @@ public class Region {
         this.id = id;
     }
 
-    public String getLabelle() {
-        return labelle;
+    public String getLibelle() {
+        return libelle;
     }
 
     public void setLabelle(String labelle) {
-        this.labelle = labelle;
+        this.libelle = labelle;
     }
 
     public List<District> getDistricts() {

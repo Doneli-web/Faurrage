@@ -2,6 +2,8 @@ package com.faurrage.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "devis")
 public class Devis {
@@ -14,11 +16,14 @@ public class Devis {
     @JoinColumn(name = "demande_id")
     private Demande demande;
 
+    @ManyToOne
+    @JoinColumn(name = "type_id")
+    private Type type;
+
     private String description;
-    private double quantite;
-    private String unite;
-    private double prix_unitaire;
-    private double montant;
+
+    @OneToMany(mappedBy = "devis")
+    private List<DevisDetail> devisDetail;
 
     public int getId() {
         return id;
@@ -36,43 +41,28 @@ public class Devis {
         this.demande = demande;
     }
 
+    public Type getType() {
+        return type;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+    }
+
     public String getDescription() {
         return description;
     }
+
 
     public void setDescription(String description) {
         this.description = description;
     }
 
-    public double getQuantite() {
-        return quantite;
+    public List<DevisDetail> getDevisDetail() {
+        return devisDetail;
     }
 
-    public void setQuantite(double quantite) {
-        this.quantite = quantite;
-    }
-
-    public String getUnite() {
-        return unite;
-    }
-
-    public void setUnite(String unite) {
-        this.unite = unite;
-    }
-
-    public double getPrix_unitaire() {
-        return prix_unitaire;
-    }
-
-    public void setPrix_unitaire(double prix_unitaire) {
-        this.prix_unitaire = prix_unitaire;
-    }
-
-    public double getMontant() {
-        return montant;
-    }
-
-    public void setMontant(double montant) {
-        this.montant = montant;
+    public void setDevisDetail(List<DevisDetail> devisDetail) {
+        this.devisDetail = devisDetail;
     }
 }

@@ -24,15 +24,10 @@ public class Demande {
     @JoinColumn(name = "client_id")
     private Client client;
 
-    @ManyToMany
-    @JoinTable(
-            name = "demande_status",
-            joinColumns = @JoinColumn(name = "demande_id"),
-            inverseJoinColumns = @JoinColumn(name = "status_id")
-    )
-    private List<Status> statuses;
+    @OneToMany(mappedBy = "demande")
+    private List<DemandeStatus> demandeStatuses;
 
-    @OneToMany(mappedBy = "devis")
+    @OneToMany(mappedBy = "demande")
     private List<Devis> devis;
 
     public Demande() {}
@@ -74,12 +69,12 @@ public class Demande {
         this.client = client;
     }
 
-    public List<Status> getStatuses() {
-        return statuses;
+    public List<DemandeStatus> getDemandeStatuses() {
+        return demandeStatuses;
     }
 
-    public void setStatuses(List<Status> statuses) {
-        this.statuses = statuses;
+    public void setDemandeStatuses(List<DemandeStatus> demandeStatuses) {
+        this.demandeStatuses = demandeStatuses;
     }
 
     public Commune getCommune() {
